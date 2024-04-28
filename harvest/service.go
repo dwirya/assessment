@@ -1,6 +1,9 @@
 package harvest
 
-import "sync"
+import (
+	"sync"
+	"time"
+)
 
 type Service interface {
 	Insert(*PositionEvent)
@@ -22,6 +25,7 @@ func NewService() Service {
 func (s *service) Insert(pe *PositionEvent) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	time.Sleep(time.Millisecond * 50)
 	s.events = append(s.events, pe)
 }
 

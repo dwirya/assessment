@@ -3,25 +3,25 @@ package busdb
 import "time"
 
 type Acceleration struct {
-	X float32
-	Y float32
-	Z float32
+	X float32 `faker:"boundary_start=-1.0, boundary_end=1.0"`
+	Y float32 `faker:"boundary_start=-1.0, boundary_end=1.0"`
+	Z float32 `faker:"boundary_start=-1.0, boundary_end=1.0"`
 }
 
 type Event struct {
-	ID                 int
-	VehicleID          int
-	RouteNumber        string         // e.g. 500x goes to Top Ryde
-	EventTimestamp     time.Time      // timestamp when event occurs
-	IngestTimestamp    time.Time      // timestamp when event arrives in Bus DB
-	Lat                float64        // in degrees
-	Lng                float64        // in degrees
-	Accelerations      []Acceleration // list of acceleration observations between event delays
-	OccupancyLevel     int            // no. of people on the bus
-	Brand              string         // company which manufactures this vehicle
-	Model              string         // specific model of the vehicle
-	OutsideTemperature int            // in Celcius
-	InsideTemperature  int            // in Celcius
+	ID                 int            `faker:"unique"`
+	VehicleID          string         `faker:"uuid_digit"`
+	RouteNumber        int            `faker:"boundary_start=1, boundary_end=500"` // e.g. 500 goes to Top Ryde
+	EventTimestamp     time.Time      `faker:"compass_timestamp"`                  // timestamp when event occurs
+	IngestTimestamp    time.Time      `faker:"compass_timestamp"`                  // timestamp when event arrives in Bus DB
+	Lat                float64        `faker:"lat"`                                // in degrees
+	Lng                float64        `faker:"long"`                               // in degrees
+	Accelerations      []Acceleration `faker:"slice_len=5"`                        // list of acceleration observations between event delays
+	OccupancyLevel     int            `faker:"boundary_start=0, boundary_end=100"` // no. of people on the bus
+	Brand              string         `faker:"word"`                               // company which manufactures this vehicle
+	Model              string         `faker:"word"`                               // specific model of the vehicle
+	OutsideTemperature int            `faker:"boundary_start=10, boundary_end=35"` // in Celcius
+	InsideTemperature  int            `faker:"boundary_start=10, boundary_end=30"` // in Celcius
 }
 
 type Result struct {
