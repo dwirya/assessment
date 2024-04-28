@@ -25,7 +25,7 @@ func NewService() Service {
 func (s *service) Insert(pe *PositionEvent) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	time.Sleep(time.Millisecond * 50)
+	time.Sleep(time.Millisecond * 50) // Simulate upload delay
 	s.events = append(s.events, pe)
 }
 

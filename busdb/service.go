@@ -3,6 +3,7 @@ package busdb
 import (
 	"fmt"
 	"reflect"
+	"slices"
 	"time"
 
 	"github.com/go-faker/faker/v4"
@@ -76,5 +77,9 @@ func populateEvents(size int) []Event {
 		}
 		evts = append(evts, evt)
 	}
+	// Since we're using index access in Get(), we need to maintain a sorted slice
+	slices.SortStableFunc(evts, func(a, b Event) int {
+		return a.EventTimestamp.Compare(b.EventTimestamp)
+	})
 	return evts
 }
