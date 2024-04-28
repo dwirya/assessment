@@ -12,8 +12,9 @@ const (
 )
 
 type Position struct {
-	Lat float64
-	Lng float64
+	Lat   float64
+	Lng   float64
+	Speed float32
 }
 
 type Acceleration struct {
