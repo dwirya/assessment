@@ -18,9 +18,9 @@ type Position struct {
 }
 
 type Acceleration struct {
-	X float32
-	Y float32
-	Z float32
+	X *float32
+	Y *float32
+	Z *float32
 }
 
 type Gyro struct {

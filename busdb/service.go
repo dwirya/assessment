@@ -40,15 +40,20 @@ func NewService(batchSize, totalSize int) Service {
 }
 
 func (s *service) Paginate(after *time.Time) ([]Event, *time.Time) {
+	if after == nil {
+		candidates := s.events[:s.batchSize]
+		return candidates, &candidates[len(candidates)-1].EventTimestamp
+	}
+
+	// Find the index of first element that satisfies the cursor
 	startIndex := -1
-	if after != nil {
-		for i, event := range s.events {
-			if event.EventTimestamp.After(*after) {
-				startIndex = i
-				break
-			}
+	for i, event := range s.events {
+		if event.EventTimestamp.After(*after) {
+			startIndex = i
+			break
 		}
 	}
+
 	// If index is still -1 then all events have been consumed
 	if startIndex == -1 {
 		return []Event{}, nil

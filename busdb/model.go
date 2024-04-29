@@ -27,7 +27,8 @@ type Event struct {
 
 type Service interface {
 	// Uses cursor pagination on event timestamp and returns batch of events and the next cursor.
-	// If next cursor is nil, all events have been consumed
+	// If argument is nil, it will grab the first batch of events.
+	// If the second element in result tuple is nil, all events have been consumed
 	Paginate(after *time.Time) ([]Event, *time.Time)
 
 	// Returns all events, should only be used for debugging / verifying assessment
