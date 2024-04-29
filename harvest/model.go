@@ -14,19 +14,19 @@ const (
 type Position struct {
 	Lat   float64
 	Lng   float64
-	Speed float32
+	Speed float64
 }
 
 type Acceleration struct {
-	X *float32
-	Y *float32
-	Z *float32
+	X float64
+	Y float64
+	Z float64
 }
 
 type Gyro struct {
-	Roll  float32
-	Pitch float32
-	Yaw   float32
+	Roll  float64
+	Pitch float64
+	Yaw   float64
 }
 
 type PositionEvent struct {
