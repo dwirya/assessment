@@ -30,38 +30,43 @@ func init() {
 	})
 }
 
-type Service interface {
-	// Uses cursor pagination on event timestamp and sends batches of at most 10 events
-	Get(after time.Time) Result
-
-	// Returns all events, should only be used for debugging / verifying assessment
-	List() []Event
-}
-
 type service struct {
-	events []Event
+	batchSize int
+	events    []Event
 }
 
-func NewService(size int) Service {
-	return &service{populateEvents(size)}
+func NewService(batchSize, totalSize int) Service {
+	return &service{batchSize, populateEvents(totalSize)}
 }
 
-func (s *service) Get(after time.Time) Result {
-	candidates := []Event{}
-	for _, evt := range s.events {
-		if evt.EventTimestamp.After(after) {
-			candidates = append(candidates, evt)
+func (s *service) Paginate(after *time.Time) ([]Event, *time.Time) {
+	startIndex := -1
+	if after != nil {
+		for i, event := range s.events {
+			if event.EventTimestamp.After(*after) {
+				startIndex = i
+				break
+			}
 		}
 	}
-	var next *time.Time
-	if len(candidates) > 10 {
-		candidates = candidates[:len(candidates)-1]
-		next = &candidates[len(candidates)-1].EventTimestamp
+	// If index is still -1 then all events have been consumed
+	if startIndex == -1 {
+		return []Event{}, nil
 	}
-	return Result{
-		Next: next,
-		Data: candidates,
+	endIndex := startIndex + s.batchSize
+
+	// Ensure we don't go out of bounds
+	if endIndex > len(s.events) {
+		endIndex = len(s.events)
 	}
+	candidates := s.events[startIndex:endIndex]
+
+	// End cursor should be the last element in candidates as it's sorted
+	endCursor := new(time.Time)
+	if len(candidates) > 0 {
+		endCursor = &candidates[len(candidates)-1].EventTimestamp
+	}
+	return candidates, endCursor
 }
 
 func (s *service) List() []Event {
@@ -75,6 +80,7 @@ func populateEvents(size int) []Event {
 		if err := faker.FakeData(&evt); err != nil {
 			panic(err)
 		}
+		evt.ID = i
 		evts = append(evts, evt)
 	}
 	// Since we're using index access in Get(), we need to maintain a sorted slice

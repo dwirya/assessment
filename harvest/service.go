@@ -5,34 +5,32 @@ import (
 	"time"
 )
 
-type Service interface {
-	Insert(*PositionEvent)
-	List() []PositionEvent
-}
-
 type service struct {
+	delay  time.Duration
 	mu     sync.Mutex
 	events []*PositionEvent
 }
 
-func NewService() Service {
+func NewService(delay time.Duration) Service {
 	return &service{
+		delay:  delay,
 		mu:     sync.Mutex{},
 		events: []*PositionEvent{},
 	}
 }
 
 func (s *service) Insert(pe *PositionEvent) {
+	// Simulate API delay
+	time.Sleep(s.delay)
 	s.mu.Lock()
-	defer s.mu.Unlock()
-	time.Sleep(time.Millisecond * 50) // Simulate upload delay
 	s.events = append(s.events, pe)
+	s.mu.Unlock()
 }
 
 func (s *service) List() []PositionEvent {
-	events := make([]PositionEvent, len(s.events))
-	for _, pe := range s.events {
-		events = append(events, *pe)
+	events := make([]PositionEvent, 0)
+	for _, event := range s.events {
+		events = append(events, *event)
 	}
 	return events
 }

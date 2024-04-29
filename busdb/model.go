@@ -9,7 +9,7 @@ type Acceleration struct {
 }
 
 type Event struct {
-	ID                 int            `faker:"unique"`
+	ID                 int            `faker:"-"`
 	VehicleID          string         `faker:"uuid_digit"`
 	RouteNumber        int            `faker:"boundary_start=1, boundary_end=500"` // e.g. 500 goes to Top Ryde
 	EventTimestamp     time.Time      `faker:"compass_timestamp"`                  // timestamp when event occurs
@@ -25,8 +25,11 @@ type Event struct {
 	InsideTemperature  int            `faker:"boundary_start=10, boundary_end=30"` // in Celcius
 }
 
-type Result struct {
-	// Cursor to get next batch of results. If it's nil then all data has been consumed
-	Next *time.Time
-	Data []Event
+type Service interface {
+	// Uses cursor pagination on event timestamp and returns batch of events and the next cursor.
+	// If next cursor is nil, all events have been consumed
+	Paginate(after *time.Time) ([]Event, *time.Time)
+
+	// Returns all events, should only be used for debugging / verifying assessment
+	List() []Event
 }

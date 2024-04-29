@@ -2,19 +2,28 @@ package main
 
 import (
 	"testing"
+	"time"
 
 	"github.com/compass-iot/assessment/busdb"
 	"github.com/compass-iot/assessment/harvest"
 	"github.com/stretchr/testify/require"
 )
 
+const (
+	busBatchSize = 10
+	busTotalSize = 100
+	harvestDelay = time.Millisecond * 30
+)
+
 func TestServiceIngestion(t *testing.T) {
-	busApi := busdb.NewService(10)
-	harvester := harvest.NewService()
+	start := time.Now()
+	busApi := busdb.NewService(busBatchSize, busTotalSize)
+	harvester := harvest.NewService(harvestDelay)
 	ingester := NewService()
 
 	ingester.Ingest(busApi, harvester)
 	requireLossless(t, busApi.List(), harvester.List())
+	requireConcurrency(t, start)
 }
 
 func requireLossless(t *testing.T, al []busdb.Event, bl []harvest.PositionEvent) {
@@ -48,7 +57,11 @@ func requireCorrectMapping(t *testing.T, a busdb.Event, b harvest.PositionEvent)
 	require.EqualValues(t, a.Lat, b.Position.Lat)
 	require.EqualValues(t, a.Lng, b.Position.Lng)
 	require.EqualValues(t, a.Speed, b.Position.Speed)
-	require.NotNil(t, b.Acceleration, "acc exists in bus API")     // we expose acceleration in bus API so acc shouldn't be nil
+	require.NotNilf(t, b.Acceleration, "acc exists in bus API")    // we expose acceleration in bus API so acc shouldn't be nil
 	require.Nilf(t, b.Gyro, "gyro is not available in bus API")    // we purposely don't reveal gyro in bus API
 	require.NotEmptyf(t, b.Metadata, "missing important metadata") // there are useful variances in bus API so metadata shouldn't be empty
+}
+
+func requireConcurrency(t *testing.T, start time.Time) {
+	require.Lessf(t, time.Since(start).Milliseconds(), harvestDelay.Milliseconds()*2, "too slow, taking more than 2x delay of Harvest call")
 }

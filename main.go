@@ -16,6 +16,6 @@ func NewService() Service {
 	return &service{}
 }
 
-func (r *service) Ingest(api busdb.Service, harvester harvest.Service) {
-	// Do something from API to Harvest
+func (s *service) Ingest(api busdb.Service, harvester harvest.Service) {
+	// Do something from bus API to Harvest
 }

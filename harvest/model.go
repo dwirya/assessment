@@ -39,3 +39,11 @@ type PositionEvent struct {
 	Gyro         *Gyro
 	Metadata     map[string]string
 }
+
+type Service interface {
+	// Appends position event into Compass DB. Does not deduplicate point and each call incurs a delay
+	Insert(*PositionEvent)
+
+	// Returns all position events, should only be used for debugging / verifying assessment
+	List() []PositionEvent
+}
