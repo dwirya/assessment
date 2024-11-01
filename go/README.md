@@ -1,9 +1,8 @@
-# Compass IoT Backend Assessment
+# Go Assessment
 
 ## Prerequisites
-1. Copy this repository via `git clone https://github.com/compass-iot/assessment`
-2. Install [Go](https://go.dev/dl/)
-3. Download Go modules via `go mod download`
+1. Install [Go](https://go.dev/dl/)
+2. Download Go modules via `go mod download`
 
 ## Problem
 Compass IoT uses connected vehicle data to perform road intelligence analytics. For this purpose, you will write a service that pulls from public bus data called `busdb` into our ingestion service called `harvest`.
