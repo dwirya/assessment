@@ -1,4 +1,4 @@
-# Go Assessment
+# Go (Backend)
 
 ## Prerequisites
 1. Install [Go](https://go.dev/dl/)
