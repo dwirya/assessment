@@ -1,12 +1,15 @@
-import { useState } from 'react'
-import { useRenderCount } from "@uidotdev/usehooks"
+import { useRenderInfo } from "@uidotdev/usehooks"
 
-import reactLogo from './assets/react.svg'
 import './App.css'
+import { Gateway } from "./api"
+import { useLiveStreamData } from './hooks'
+import reactLogo from './assets/react.svg'
+
+const service = new Gateway()
 
 function App() {
-  const [count, setCount] = useState(0)
-  const renderCount = useRenderCount()
+  const { points } = useLiveStreamData(service)
+  const ri = useRenderInfo()
 
   return (
     <>
@@ -15,19 +18,10 @@ function App() {
           <img src={reactLogo} className="logo react" alt="React logo" />
         </a>
       </div>
-      <h1>Counter example</h1>
-      <p>Render count: {renderCount}</p>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <h1>React Assessment</h1>
+      <p>Rendered points: {points.length}</p>
+      <p>Render count: {ri?.renders}</p>
+      <p>Last render: {ri?.sinceLastRender ?? -1}ms</p>
     </>
   )
 }
