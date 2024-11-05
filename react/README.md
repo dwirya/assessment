@@ -19,3 +19,4 @@ Your job as a front-end engineer is to implement the logic to read from the stre
 - Render count: metric for optimising throughput
 - Time since last render: metric for optimising latency
 
+You should only need to modify `src/hooks/index.ts@useLiveStreamData`
