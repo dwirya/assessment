@@ -15,7 +15,7 @@ One of the challenges in visualising big data is balancing the trade-off between
 
 ## Task
 Your job as a front-end engineer is to implement the logic to read from the stream while considering the aforementioned tradeoffs. For simplicity we won't be rendering the points and instead measure based on these statistics:
-- Number of points: must be exactly 1000 (statically set)
+- Number of points: must be exactly 5000 (statically set)
 - Render count: metric for optimising throughput
 - Time since last render: metric for optimising latency
 
