@@ -56,6 +56,10 @@ interface Service {
     // Returns min & max cursor
     get range(): [number, number]
 
+    // Gets an async iterable of a static stream (for the purpose of this exercise)
+    // When the start & end offsets are not set, they default to the whole stream
+    // When only the start offset is set, stream will start from that offset and go till the end
+    // When only the end offset is set, stream will start from beginning and go till that offset
     points(start?: number, end?: number): AsyncIterable<PositionEvent>
 }
 
