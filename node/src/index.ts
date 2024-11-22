@@ -1,4 +1,5 @@
-import type { busdb, harvest } from "./api"
+import type busdb from "./busdb"
+import type harvest from "./harvest"
 
 export class IngestService {
     ingest(api: busdb.Service, harvester: harvest.Service): void {

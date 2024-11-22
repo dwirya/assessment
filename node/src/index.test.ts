@@ -1,6 +1,7 @@
 import { assert, test } from "vitest"
 
-import { busdb, harvest } from "./api"
+import busdb from "./busdb"
+import harvest from "./harvest"
 import { IngestService } from "./index"
 
 const BUS_BATCH_SIZE = 10
