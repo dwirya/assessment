@@ -11,6 +11,6 @@ Note that the domain model in `busdb` differs from `harvest` so you are encourag
 
 ## Objectives
 1. Correctness: map `busdb` model to `harvest` model, preserving common information between both and discussing any trade-offs in the `harvest` model design.
-2. (bonus) Optimise throughput: leverage concurrency to handle sending to Harvest (use goroutines)
+2. Optimise throughput: leverage concurrency to handle sending to Harvest (use goroutines).
 
 You only have to modify the `Ingest()` method in `main.go` without writing a `main()` function.

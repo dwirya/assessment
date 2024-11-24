@@ -16,7 +16,7 @@ test("main", () => {
     
     ingester.ingest(busApi, harvester)
     assertLossless(busApi.list(), harvester.list())
-    // assertConcurrency(start)
+    assertConcurrency(start)
 })
 
 function assertLossless(al: busdb.Event[], bl: harvest.PositionEvent[]) {
