@@ -8,13 +8,13 @@ const BUS_BATCH_SIZE = 10
 const BUS_TOTAL_SIZE = 100
 const HARVEST_DELAY_MS = 30
 
-test("main", () => {
+test("main", async () => {
     const start = new Date()
     const busApi = new busdb.Service(BUS_BATCH_SIZE, BUS_TOTAL_SIZE)
     const harvester = new harvest.Service(HARVEST_DELAY_MS)
     const ingester = new IngestService()
     
-    ingester.ingest(busApi, harvester)
+    await ingester.ingest(busApi, harvester)
     assertLossless(busApi.list(), harvester.list())
     assertConcurrency(start)
 })
@@ -53,5 +53,6 @@ function assertCorrectMapping(a: busdb.Event, b: harvest.PositionEvent) {
 
 function assertConcurrency(start: Date) {
     const now = new Date()
-    assert.isBelow(now.getMilliseconds() - start.getMilliseconds(), HARVEST_DELAY_MS * 2, "too slow, taking more than 2x delay of Harvest call")
+    const durationIfSequential = HARVEST_DELAY_MS * BUS_TOTAL_SIZE
+    assert.isBelow(now.getMilliseconds() - start.getMilliseconds(), durationIfSequential, "too slow, are you calling Harvest sequentially ?")
 }

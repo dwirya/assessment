@@ -1,9 +1,9 @@
-import type busdb from "./busdb"
-import type harvest from "./harvest"
+import busdb from "./busdb"
+import harvest from "./harvest"
 
 export class IngestService {
-    ingest(api: busdb.Service, harvester: harvest.Service): void {
+    async ingest(api: busdb.Service, harvester: harvest.Service): Promise<void> {
         const { events, next } = api.paginate()
-        console.log(events, next)
+        console.log(events)
     }
 }
