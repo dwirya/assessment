@@ -1,10 +1,9 @@
 # React (Front-End)
 
+<img alt="brakepoint" src="./assets/brakepoint.png" width="300"/>
+
 ## Prerequisites
-1. Install [NPM](https://nodejs.org/en/download/package-manager)
-2. (optional) Install [PNPM](https://pnpm.io/installation)
-3. Run `pnpm install` or `npm install`
-4. Run `pnpm test` or `npm run test`
+1. Run `pnpm test` or `npm run test`
 
 ## Problem
 Compass IoT focuses on delivering road intelligence insights and one of the visualisations we do is rendering point data. Given the large dataset that we ingest, we cannot render every single point as there's too much data. However, it's important to display the most relevant data to our users.
