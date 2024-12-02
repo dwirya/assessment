@@ -16,6 +16,7 @@ type BrakepointData = {
     points: Brakepoint[]
 }
 
+// You may modify this function
 function mapEventToPoint(zoom: number, pe: PositionEvent): Brakepoint {
     const [tx, ty, px, py] = slippyMvt(zoom, pe.position.latitude, pe.position.longitude)
     return {

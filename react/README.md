@@ -16,7 +16,11 @@ For this exercise, your task as a front-end engineer is two-fold:
 1. Map `PositionEvent` data we receive from `HarvestService` into `Brakepoint`
 2. Render the least possible number of `Brakepoint` without reducing information.
 
-You should only need to modify `src/hooks.ts@useBrakepointData` and run `pnpm test`. The goal of the test is to ensure the number of points rendered is fewer than number of points received from Harvest
+You should only need to modify `src/hooks.ts` and run `pnpm test`. 
+
+The goal of the test is to ensure the number of points rendered is fewer than number of points received from Harvest.
+
+There is no perfect solution and you will be assessed mostly on your thought process and the trade-offs that you may identify.
 
 ## (Bonus) Slippy Tile
 
