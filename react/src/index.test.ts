@@ -9,6 +9,6 @@ test("main", () => {
     const service = new HarvestService(numPoints)
 
     const { result } = renderHook(() => useBrakepointData(16, service.points))
-    assert.isBelow(result.current.points.length, service.points.length)
-    assert.isAtLeast(result.current.points.length, 1)
+    assert.isBelow(result.current.length, service.points.length)
+    assert.isAtLeast(result.current.length, 1)
 })

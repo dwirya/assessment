@@ -12,10 +12,6 @@ type Brakepoint = {
     speed: number // speed to determine if gforce is acceleration / braking
 }
 
-type BrakepointData = {
-    points: Brakepoint[]
-}
-
 // You may modify this function
 function mapEventToPoint(zoom: number, pe: PositionEvent): Brakepoint {
     const [tx, ty, px, py] = slippyMvt(zoom, pe.position.latitude, pe.position.longitude)
@@ -29,10 +25,9 @@ function mapEventToPoint(zoom: number, pe: PositionEvent): Brakepoint {
     }
 }
 
-function useBrakepointData(zoom: number, events: PositionEvent[]): BrakepointData {
+function useBrakepointData(zoom: number, events: PositionEvent[]): Brakepoint[] {
     // TODO: minimise number of points rendered
-    return { points: events.map(pe => mapEventToPoint(zoom, pe)) }
+    return events.map(pe => mapEventToPoint(zoom, pe))
 }
 
-export type { BrakepointData }
 export { useBrakepointData }
